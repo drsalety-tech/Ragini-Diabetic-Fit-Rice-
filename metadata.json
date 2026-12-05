@@ -1,0 +1,6 @@
+{
+  "name": "Ragini Diabetic Fit Quality Rice",
+  "description": "Sugar controlled low glycemic index unpolished rice verified by doctors and approved by ICMR & NIN scientists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
