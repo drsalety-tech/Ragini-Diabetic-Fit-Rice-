@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import bagImage from '/src/assets/images/ragini_rice_bag_1796459234605.jpg';
 import grainImage from '/src/assets/images/rice_grain_macro_1796459234461.jpg';
+import logoImage from '/src/assets/images/ragini_farmer_logo_1796630256790.jpg';
 
 interface CartItem {
   id: string;
@@ -56,6 +57,15 @@ export default function App() {
     pincode: '',
     notes: ''
   });
+
+  const [feedbackData, setFeedbackData] = useState({
+    name: '',
+    phone: '',
+    rating: 5,
+    bloodSugarEffect: 'Excellent control',
+    comment: ''
+  });
+  const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
 
   const products = [
     {
@@ -159,9 +169,11 @@ export default function App() {
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-emerald-800 flex items-center justify-center text-white font-bold text-xl shadow-md border-2 border-amber-400">
-              RF
-            </div>
+            <img 
+              src={logoImage} 
+              alt="Ragini Diabetic Fit Logo" 
+              className="w-12 h-12 rounded-full object-cover shadow-md border-2 border-amber-400" 
+            />
             <div>
               <h1 className="text-lg sm:text-xl font-bold tracking-tight text-emerald-950 uppercase leading-none">
                 Ragini <span className="text-amber-600">Diabetic Fit</span>
@@ -175,6 +187,7 @@ export default function App() {
             <a href="#benefits" className="hover:text-emerald-700 transition">Health Benefits</a>
             <a href="#comparison" className="hover:text-emerald-700 transition">GI Comparison</a>
             <a href="#certifications" className="hover:text-emerald-700 transition">Certifications</a>
+            <a href="#feedback" className="hover:text-emerald-700 transition">Feedback</a>
             <a href="#contact" className="hover:text-emerald-700 transition">Contact</a>
           </div>
 
@@ -581,9 +594,11 @@ export default function App() {
             <div className="lg:col-span-6 flex justify-center">
               <div className="bg-white text-stone-900 p-8 rounded-3xl shadow-2xl max-w-md w-full border-4 border-amber-400">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-emerald-800 text-white rounded-full flex items-center justify-center font-bold text-xl">
-                    RF
-                  </div>
+                  <img 
+                    src={logoImage} 
+                    alt="Ragini Diabetic Fit Logo" 
+                    className="w-12 h-12 rounded-full object-cover border-2 border-amber-400" 
+                  />
                   <div>
                     <h3 className="font-bold text-lg text-emerald-950">Quality Guarantee</h3>
                     <p className="text-xs text-stone-500">100% Pure & Unpolished Rice</p>
@@ -717,6 +732,137 @@ export default function App() {
         </div>
       </section>
 
+      {/* Customer Feedback Form Section */}
+      <section id="feedback" className="py-20 bg-emerald-50 border-t border-emerald-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-emerald-700 font-semibold text-sm uppercase tracking-widest bg-emerald-100 px-3 py-1 rounded-full">
+              Your Opinion Matters
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-emerald-950 mt-3">
+              Share Your Feedback & Experience
+            </h2>
+            <p className="text-stone-600 mt-2 text-sm sm:text-base">
+              Help us and other diabetic families by sharing your experience with Ragini Diabetic Fit Quality Rice.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-10 border border-emerald-200">
+            {feedbackSubmitted ? (
+              <div className="text-center py-12 space-y-4">
+                <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8" />
+                </div>
+                <h3 className="text-2xl font-bold text-emerald-950">Thank You For Your Feedback!</h3>
+                <p className="text-stone-600 text-sm max-w-md mx-auto">
+                  We truly appreciate you taking the time to share your experience with Ragini Diabetic Fit Quality Rice.
+                </p>
+                <button 
+                  onClick={() => setFeedbackSubmitted(false)}
+                  className="bg-emerald-800 text-white px-6 py-2.5 rounded-xl text-sm font-bold shadow-md hover:bg-emerald-950 transition cursor-pointer"
+                >
+                  Submit Another Feedback
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={(e) => {
+                e.preventDefault();
+                setFeedbackSubmitted(true);
+              }} className="space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-xs font-bold text-stone-700 uppercase mb-2">Your Name *</label>
+                    <input 
+                      type="text" 
+                      required
+                      placeholder="Enter your name"
+                      value={feedbackData.name}
+                      onChange={e => setFeedbackData({...feedbackData, name: e.target.value})}
+                      className="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-emerald-600 bg-stone-50"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-stone-700 uppercase mb-2">Phone Number *</label>
+                    <input 
+                      type="tel" 
+                      required
+                      placeholder="Enter mobile number"
+                      value={feedbackData.phone}
+                      onChange={e => setFeedbackData({...feedbackData, phone: e.target.value})}
+                      className="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-emerald-600 bg-stone-50"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-xs font-bold text-stone-700 uppercase mb-2">Overall Rating *</label>
+                    <div className="flex items-center gap-2 pt-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          type="button"
+                          key={star}
+                          onClick={() => setFeedbackData({...feedbackData, rating: star})}
+                          className="p-1 focus:outline-none cursor-pointer"
+                        >
+                          <Star className={`w-8 h-8 ${star <= feedbackData.rating ? 'text-amber-500 fill-amber-500' : 'text-stone-300'}`} />
+                        </button>
+                      ))}
+                      <span className="ml-2 font-bold text-emerald-950 text-sm">{feedbackData.rating} / 5 Stars</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-stone-700 uppercase mb-2">Blood Sugar Control Experience</label>
+                    <select
+                      value={feedbackData.bloodSugarEffect}
+                      onChange={e => setFeedbackData({...feedbackData, bloodSugarEffect: e.target.value})}
+                      className="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-emerald-600 bg-stone-50"
+                    >
+                      <option value="Excellent control">Excellent blood sugar control</option>
+                      <option value="Good improvement">Good noticeable improvement</option>
+                      <option value="Stable energy">Stable energy without spikes</option>
+                      <option value="Great cooking & taste">Great taste & soft cooking quality</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 uppercase mb-2">Your Detailed Review / Comments *</label>
+                  <textarea 
+                    required
+                    rows={4}
+                    placeholder="Tell us about how Ragini Diabetic Fit Rice helped you and your family..."
+                    value={feedbackData.comment}
+                    onChange={e => setFeedbackData({...feedbackData, comment: e.target.value})}
+                    className="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-emerald-600 bg-stone-50"
+                  ></textarea>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                  <button 
+                    type="submit"
+                    className="w-full sm:w-auto bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-8 py-4 rounded-xl shadow-md transition text-sm cursor-pointer"
+                  >
+                    Submit Feedback
+                  </button>
+
+                  <a 
+                    href={`https://wa.me/918106362402?text=${encodeURIComponent(`Customer Feedback from ${feedbackData.name}:\nRating: ${feedbackData.rating}/5\nExperience: ${feedbackData.bloodSugarEffect}\nComment: ${feedbackData.comment}`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full sm:w-auto bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold px-6 py-4 rounded-xl transition text-sm flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-5 h-5 fill-emerald-600 text-emerald-600" />
+                    <span>Share Feedback on WhatsApp</span>
+                  </a>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* Contact & FAQ Section */}
       <section id="contact" className="py-20 bg-white border-t border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -819,9 +965,11 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-stone-800">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-emerald-800 flex items-center justify-center text-white font-bold text-lg border border-amber-400">
-                RF
-              </div>
+              <img 
+                src={logoImage} 
+                alt="Ragini Diabetic Fit Logo" 
+                className="w-10 h-10 rounded-full object-cover border border-amber-400" 
+              />
               <span className="text-white font-bold text-lg uppercase tracking-wider">
                 Ragini <span className="text-amber-400">Diabetic Fit Rice</span>
               </span>
